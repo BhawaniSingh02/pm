@@ -1,5 +1,10 @@
-import { KanbanBoard } from "@/components/KanbanBoard";
+import { AuthGate } from "@/components/AuthGate";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 export default function Home() {
-  return <KanbanBoard />;
+  return (
+    <ErrorBoundary>
+      <AuthGate />
+    </ErrorBoundary>
+  );
 }

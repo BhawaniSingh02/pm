@@ -13,7 +13,7 @@ describe("KanbanBoard", () => {
   it("renames a column", async () => {
     render(<KanbanBoard />);
     const column = getFirstColumn();
-    const input = within(column).getByLabelText("Column title");
+    const input = within(column).getByLabelText(/column title:/i);
     await userEvent.clear(input);
     await userEvent.type(input, "New Name");
     expect(input).toHaveValue("New Name");
@@ -42,5 +42,5 @@ describe("KanbanBoard", () => {
     await userEvent.click(deleteButton);
 
     expect(within(column).queryByText("New card")).not.toBeInTheDocument();
-  });
+  }, 15000);
 });

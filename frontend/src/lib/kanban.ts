@@ -161,8 +161,6 @@ export const moveCard = (
   });
 };
 
-export const createId = (prefix: string) => {
-  const randomPart = Math.random().toString(36).slice(2, 8);
-  const timePart = Date.now().toString(36);
-  return `${prefix}-${randomPart}${timePart}`;
-};
+// L1: use crypto.randomUUID() instead of Math.random() for collision-resistant IDs.
+export const createId = (prefix: string) =>
+  `${prefix}-${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`;

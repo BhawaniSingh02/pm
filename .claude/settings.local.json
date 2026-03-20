@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cmd /c \"where uv\")",
+      "Bash(cmd /c \"where python\")",
+      "Bash(powershell -Command \"Get-Command uv -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source\")",
+      "Bash(powershell -Command \"Get-ChildItem -Path 'C:\\\\Users\\\\bhoni' -Filter 'uv.exe' -Recurse -ErrorAction SilentlyContinue -Depth 5 | Select-Object FullName\")",
+      "Bash(powershell -Command \"Get-ChildItem -Path 'C:\\\\Users\\\\bhoni\\\\AppData' -Filter 'uv.exe' -Recurse -ErrorAction SilentlyContinue | Select-Object FullName\")",
+      "Bash(python -m uv --version)",
+      "Bash(python -m pip show uv)",
+      "Bash(python -m pytest -v)",
+      "Bash(npm run:*)"
+    ]
+  }
+}

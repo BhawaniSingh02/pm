@@ -174,3 +174,7 @@ cython_debug/
 
 .DS_Store
 
+# pytest temp runtime artefacts (backend)
+backend/pytest-cache-files-*
+backend/.test_runtime/
+
